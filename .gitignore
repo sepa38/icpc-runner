@@ -1,0 +1,39 @@
+# 実行時の一時ファイル (run.sh が生成。実行ファイル名とぶつからないようドット始まり)
+.o
+.e
+.w
+.f
+tmp.out
+
+# ルート直下は本番ごとの作業場。解答ソースとサンプル zip は追跡しない
+# (追跡する例題一式は test/ 配下に置く)
+/*.py
+!/run.py
+!/run_p2.py
+/*.cpp
+/*.cc
+/*.cxx
+/samples-*.zip
+
+# サンプル zip を展開したディレクトリ (ランナーが生成、zip から再生成可能)
+samples-*/
+/[A-Z]/
+test/[A-Z]/
+
+# g++ が吐くコンパイル済みバイナリ (拡張子なしの実行ファイルは追跡しない)
+# ソースだけ追跡したいので、既知のバイナリ名はここに追記する
+*.out
+*.exe
+*.o
+test/C
+
+# 手入力練習スペース
+typing/*
+
+# tools/build_pdf.py の生成物
+/runner.html
+/runner.pdf
+
+# エディタ / OS
+.vscode/
+.DS_Store
